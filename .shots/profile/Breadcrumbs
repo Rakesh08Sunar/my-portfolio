@@ -1,0 +1,32 @@
+0:12:11 Tab1 StartNav778 #renderer-script #link
+0:12:11 Tab1 FinishNav778
+0:12:12 Tab1 PageLoad
+0:12:12 Tab1 StartNav779 #renderer-script #link
+0:12:13 Tab1 FinishNav779
+0:12:13 Tab1 PageLoad
+0:12:13 Tab1 StartNav780 #renderer-script #link
+0:12:14 Tab1 FinishNav780
+0:12:15 Tab1 PageLoad
+0:12:15 Tab1 StartNav781 #renderer-script #link
+0:12:15 Tab1 FinishNav781
+0:12:16 Tab1 PageLoad
+0:12:16 Tab1 StartNav782 #renderer-script #link
+0:12:17 Tab1 FinishNav782
+0:12:18 Tab1 PageLoad
+0:12:18 Tab1 StartNav783 #renderer-script #link
+0:12:18 Tab1 FinishNav783
+0:12:19 Tab1 PageLoad
+0:12:19 Tab1 StartNav784 #renderer-script #link
+0:12:19 Tab1 FinishNav784
+0:12:20 Tab1 PageLoad
+0:12:20 Tab1 StartNav785 #renderer-script #link
+0:12:20 Tab1 FinishNav785
+0:12:21 Tab1 PageLoad
+0:12:21 Tab1 StartNav786 #renderer-script #link
+0:12:23 Tab1 FinishNav786
+0:12:24 Tab1 PageLoad
+0:12:24 Tab1 StartNav787 #renderer-script #link
+0:12:25 Tab1 FinishNav787
+0:12:26 Tab1 RenderProcessGone
+0:12:26 Browser1 Close Tab1 at 0
+0:12:26 Widget Closed: BrowserWidget

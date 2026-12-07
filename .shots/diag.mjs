@@ -1,0 +1,22 @@
+import { spawn } from 'node:child_process';
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const PORT = 9444;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const chrome = spawn(CHROME, ['--headless=new','--disable-gpu','--hide-scrollbars','--no-first-run','--no-default-browser-check',`--remote-debugging-port=${PORT}`,'--user-data-dir=D:/Projects/MyPractice/my-react-portfolio-main/my-react-portfolio-main/.shots/profile4','--window-size=1440,1000','about:blank'], { stdio: 'ignore' });
+let targets;
+for (let i=0;i<40;i++){ try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); if (targets.length) break; } catch {} await sleep(300); }
+console.log('targets', targets.map(t=>({type:t.type,url:t.url})));
+const page = targets.find(t=>t.type==='page');
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+let id=0; const pending=new Map();
+ws.addEventListener('message',(e)=>{const m=JSON.parse(e.data); if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}});
+await new Promise(r=>ws.addEventListener('open',r));
+const send=(method,params={})=>new Promise(r=>{const i=++id;pending.set(i,r);ws.send(JSON.stringify({id:i,method,params}));});
+const ev=async(expression)=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true});return r.result?.result?.value;};
+await send('Page.enable');
+await send('Emulation.setDeviceMetricsOverride',{width:1440,height:6100,deviceScaleFactor:1,mobile:false});
+console.log('nav', JSON.stringify(await send('Page.navigate',{url:'http://127.0.0.1:5173/'})));
+await sleep(5000);
+console.log('state', JSON.stringify(await ev(`({href:location.href,title:document.title,root:document.getElementById('root')?.innerHTML.length,main:document.querySelectorAll('main').length,sections:document.querySelectorAll('section').length,mainSections:document.querySelectorAll('main > section').length,body:document.body.innerText.slice(0,120), h:document.documentElement.scrollHeight})`), null, 2));
+console.log('sections info', JSON.stringify(await ev(`[...document.querySelectorAll('main > section')].map(s=>({id:s.id,top:s.offsetTop,height:s.offsetHeight}))`)));
+ws.close(); chrome.kill(); process.exit(0);

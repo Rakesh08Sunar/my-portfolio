@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — premium dark navy with violet + teal accents.
+ * Exposed as Tailwind utilities: bg-navy, bg-surface, bg-card, border-line,
+ * text-heading, text-body, text-brand, bg-brand, text-accent, bg-accent.
+ */
+@theme {
+  --color-navy: #080d1a;
+  --color-surface: #0e1628;
+  --color-card: #121b30;
+  --color-line: #26334d;
+  --color-heading: #f8fafc;
+  --color-body: #aab4c8;
+  --color-brand: #8b5cf6;
+  --color-accent: #2dd4bf;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-navy);
+    color: var(--color-heading);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-navy);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(139 92 246 / 0.32);
+    color: #f8fafc;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080d1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #26334d;
+    border-radius: 9999px;
+    border: 2px solid #080d1a;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+  }
+}
+
+/* ---------- Reusable decorative utilities ---------- */
+
+.text-gradient {
+  background-image: linear-gradient(100deg, #a78bfa 0%, #8b5cf6 35%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(38 51 77 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(38 51 77 / 0.45) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.surface-glow {
+  box-shadow:
+    0 24px 60px -32px rgb(139 92 246 / 0.55),
+    0 8px 30px -20px rgb(45 212 191 / 0.4);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms ease-out both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
