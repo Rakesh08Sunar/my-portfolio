@@ -12,7 +12,7 @@ export const PROFILE = {
   title: 'Software Developer | React.js Developer',
   heroTitle: 'React.js Developer | Frontend Engineer',
   tagline: 'Building Scalable, Accessible & High-Performance Web Applications.',
-  experienceYears: '3.5+',
+  experienceYears: '4+',
   company: 'Idealake Information Technologies',
   location: 'Mumbai, India',
   email: 'rakeshsonar0810@gmail.com',
@@ -25,7 +25,7 @@ export const PROFILE = {
   resumeFileName: 'Rakesh_Sunar_ReactJS_Developer_Resume.pdf',
   availability: 'Open to React.js & Frontend Opportunities',
   summary:
-    'ReactJS Developer with 3.5+ years of experience building scalable, secure, and high-performance web applications in the banking and financial domain. Skilled in JavaScript (ES6+), React.js, Next.js, Redux, and Node.js, with expertise in REST API integration, Firebase, and performance optimization. Proven ability to develop reusable components, enhance application efficiency, and deliver robust solutions through effective cross-functional collaboration.',
+    'ReactJS Developer with 4+ years of experience building scalable, secure, and high-performance web applications in the banking and financial domain. Skilled in JavaScript (ES6+), React.js, Next.js, Redux, and Node.js, with expertise in REST API integration, Firebase, and performance optimization. Proven ability to develop reusable components, enhance application efficiency, and deliver robust solutions through effective cross-functional collaboration.',
   roles: [
     'React.js Developer',
     'Frontend Engineer',
@@ -33,7 +33,7 @@ export const PROFILE = {
     'Accessibility-Focused UI Developer',
   ],
   highlights: [
-    { label: 'Experience', value: '3.5+ Years', detail: 'Frontend Development' },
+    { label: 'Experience', value: '4+ Years', detail: 'Frontend Development' },
     { label: 'Domain', value: 'Banking & Finance', detail: 'Enterprise Applications' },
     { label: 'Core Stack', value: 'React.js & Next.js', detail: 'JavaScript, Redux, Node.js' },
     { label: 'Focus', value: 'Accessibility', detail: 'WCAG & Semantic UI' },
@@ -52,7 +52,7 @@ export const NAV_LINKS = [
 export const ABOUT_CARDS = [
   {
     icon: 'Clock',
-    title: '3.5+ Years Experience',
+    title: '4+ Years Experience',
     description: 'Building responsive, production-grade web applications.',
   },
   {
@@ -88,7 +88,7 @@ export const EXPERIENCE = [
     role: 'Software Developer',
     company: 'Idealake Information Technologies',
     period: 'July 2022 – Present',
-    duration: '3.5+ Years',
+    duration: '4+ Years',
     location: 'Mumbai, India',
     current: true,
     achievements: [
